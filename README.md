@@ -11,7 +11,7 @@ Music-Mood non è solo un player musicale. È un'app per scoprire **come suona e
 Con Music-Mood puoi:
 
 - 🎧 esplorare i tuoi brani locali
-- 🧠 classificare i brani in 9 mood musicali, con un mood secondario quando il brano ne ha due
+- 🧠 classificare i brani in 10 mood musicali, compreso 🎄 Natale, con un mood secondario quando il brano ne ha due
 - ℹ️ capire **perché** un brano ha quel mood
 - 🤖 usare YAMNet come classificatore avanzato
 - 📍 visualizzare i brani nella BubbleMap valenza/arousal
@@ -22,6 +22,12 @@ Con Music-Mood puoi:
 - 🖼️ condividere immagini del profilo e del report
 - 🌍 usare l'app in italiano, inglese o spagnolo
 - 🔄 ricaricare e rianalizzare la libreria senza perdere le tue scelte
+- 📻 ascoltare musica senza fine con **Mood Radio** e **Smart Mix**
+- 🚗 usare l'app su **Android Auto**
+- 📁 scegliere quali cartelle includere nella libreria
+- 🚫 togliere dalla libreria singoli brani
+- 🕘 riascoltare i brani dalla cronologia
+- 🎚️ usare equalizzatore, dissolvenza tra i brani e sleep timer
 
 ## 🧠 Il cuore dell'app: mood, valenza e arousal
 
@@ -87,7 +93,7 @@ YAMNet è una rete neurale pre-addestrata per la classificazione audio. La docum
 
 In Music-Mood YAMNet è una parte del motore di classificazione, non l'unica fonte di verità.
 
-## 🎭 I 9 mood supportati
+## 🎭 I 10 mood supportati
 
 | Mood | Significato |
 |---|---|
@@ -100,6 +106,7 @@ In Music-Mood YAMNet è una parte del motore di classificazione, non l'unica fon
 | 📼 Nostalgico | ricordi, memoria, sfumature |
 | 🎯 Concentrazione | focus, equilibrio, ordine |
 | 🎉 Festivo | party, entusiasmo, leggerezza |
+| 🎄 Natale | brani natalizi, riconosciuti da titolo, album, genere e tag Last.fm; restano in Natale tutto l'anno |
 
 ## 📱 Funzionalità principali
 
@@ -111,6 +118,10 @@ In Music-Mood YAMNet è una parte del motore di classificazione, non l'unica fon
 - ordinamento per titolo, BPM, valenza e arousal
 - indice rapido laterale che segue l'ordinamento: lettere, fasce di BPM, valenza o energia
 - ricarica manuale della libreria da Impostazioni quando aggiungi nuovi brani
+- podcast, audiolibri, registrazioni, suonerie e note vocali esclusi automaticamente
+- **scelta delle cartelle** da includere nella libreria (Impostazioni → Dati): le cartelle escluse non vengono mostrate né analizzate
+- **esclusione di singoli brani** (pressione lunga → Escludi dalla libreria) con "Annulla" e reinserimento dal menu ⋮ del contatore
+- **cronologia** degli ultimi ascolti divisa per giorno, con "Riproduci tutto"
 
 ### ▶️ Player e mini-player
 
@@ -120,6 +131,10 @@ In Music-Mood YAMNet è una parte del motore di classificazione, non l'unica fon
 - tocco sulla notifica per tornare al brano in riproduzione
 - pausa automatica quando parte un altro audio (chiamata, video, altra app) e quando stacchi le cuffie
 - menu contestuale per analisi mood e modifica mood manuale
+- **sleep timer**: 15, 30, 45, 60 minuti o fine del brano, con abbassamento graduale del volume
+- **equalizzatore**: disattivato, automatico per mood (curva diversa per ogni mood) o preset del telefono
+- **dissolvenza tra i brani**: 2, 4 o 6 secondi
+- gapless sui formati che lo supportano (MP3 con metadati, AAC/M4A)
 
 ### 🧠 Analisi mood
 
@@ -189,9 +204,11 @@ La rianalisi rifà solo la parte audio: **mood scelti da te e tag Last.fm restan
 - **tag Last.fm come secondo parere sul mood**: l'app legge i tag della community per ogni brano
   - Last.fm conta solo se il suo mood è già tra i primi 3 indicati dall'audio
   - il suo effetto è limitato: al massimo 6 punti percentuali
+  - se il brano non ha tag, l'app usa quelli dell'artista con effetto dimezzato (al massimo 3 punti)
   - puoi **interrompere e riprendere** la lettura da Impostazioni o dalla notifica; il lavoro fatto resta salvato
   - i brani nuovi vengono letti automaticamente
   - l'opzione "Usa i tag di Last.fm" si può disattivare in qualsiasi momento
+- come creare l'API key Last.fm: vedi la [Guida](https://lucatrombetta090-sys.github.io/Music-Mood/guide), disponibile anche nell'app (menu → Guida)
 
 ### 🌍 Multilingua
 
@@ -229,6 +246,31 @@ Esempi:
 - 💪 Workout privilegia alta energia, BPM alto o arousal elevato
 
 Se non ci sono abbastanza brani coerenti, il fallback resta comunque limitato ai mood compatibili. Le playlist rispettano i mood scelti da te.
+
+## 📻 Mood Radio e ♾️ Smart Mix
+
+- **Mood Radio**: coda infinita in un mood, con BPM coerente e ogni tanto un brano da un mood vicino
+- **Smart Mix**: parte da un brano e si sposta piano tra mood vicini; se salti un brano entro 30 secondi il mix cambia direzione
+- niente brani ascoltati nelle ultime 48 ore e niente stesso artista più volte di fila
+- si avviano dalle icone 📻 e ♾️ in alto nella Libreria, dal menu del brano e da Android Auto
+
+## 🚗 Android Auto
+
+Music-Mood è disponibile su Android Auto con tre sezioni:
+
+- **Mood**: tutti i mood, con la Radio come primo elemento di ognuno
+- **Playlist**: le playlist automatiche
+- **Altro**: Smart Mix, Mix casuale, Album, Artisti, Generi e Cartelle
+
+## 🎄 Natale
+
+- mood Natale tutto l'anno, escluso da profilo, archetipo e radar
+- dal 15/11 al 6/1: chip Natale in testa, tema natalizio, neve nella Libreria e icona con il cappello
+- tema e icona configurabili da Impostazioni → Natale (Automatico, Sempre, Mai); la neve si può spegnere a parte
+
+## 📖 Guida
+
+La guida all'uso è disponibile nell'app (menu → Guida) e online: [Guida a Music-Mood](https://lucatrombetta090-sys.github.io/Music-Mood/guide).
 
 ## 🔐 Privacy e dati locali
 
@@ -272,7 +314,7 @@ Build debug:
 ./gradlew assembleDebug
 ```
 
-## 📦 Stato attuale (1.0.1)
+## 📦 Stato attuale (1.5.0)
 
 La build include:
 
@@ -292,13 +334,24 @@ La build include:
 - supporto italiano, inglese e spagnolo
 - immagini condivisibili profilo/report
 - signing stabile tramite GitHub Actions
+- Android Auto
+- mood Natale
+- Mood Radio e Smart Mix
+- tema, neve e icona natalizi
+- esclusione di podcast e audiolibri e scelta delle cartelle della libreria
+- guida in-app
+- esclusione di singoli brani
+- cronologia "Ascoltati di recente"
+- sleep timer
+- equalizzatore (anche automatico per mood) e dissolvenza tra i brani
+- motore 1.5: BPM più precisi su ballate e brani letti a metà tempo, meno brani pop in Romantico, tag Last.fm dell'artista come ripiego
 
 ## 🗺️ Roadmap
 
 - migliorare ulteriormente playlist e raccomandazioni
-- affinare la stima del BPM sulle ballate
-- rafforzare il matching Last.fm/libreria locale
-- ampliare documentazione utente e screenshot store
+- riconoscere meglio le ballate malinconiche
+- playlist intelligenti personalizzabili
+- aggiornare gli screenshot dello store
 
 ## 👤 Autore
 

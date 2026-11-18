@@ -11,7 +11,7 @@ Music-Mood no es solo un reproductor. Te ayuda a descubrir **cómo suena emocion
 Con Music-Mood puedes:
 
 - 🎧 explorar tu biblioteca musical local
-- 🧠 clasificar las canciones en 9 moods, con un mood secundario cuando una canción tiene dos
+- 🧠 clasificar las canciones en 10 moods, incluido 🎄 Navidad, con un mood secundario cuando una canción tiene dos
 - ℹ️ entender **por qué** una canción tiene ese mood
 - 🤖 usar YAMNet como clasificador de audio avanzado
 - 📍 ver las canciones en la BubbleMap de valencia/arousal
@@ -22,6 +22,12 @@ Con Music-Mood puedes:
 - 🖼️ compartir imágenes del perfil y del informe
 - 🌍 usar la app en italiano, inglés o español
 - 🔄 actualizar y volver a analizar la biblioteca sin perder tus elecciones
+- 📻 escuchar música sin fin con **Mood Radio** y **Smart Mix**
+- 🚗 usar la app en **Android Auto**
+- 📁 elegir qué carpetas incluir en la biblioteca
+- 🚫 quitar canciones concretas de la biblioteca
+- 🕘 volver a escuchar canciones desde el historial
+- 🎚️ usar ecualizador, fundido entre canciones y temporizador
 
 ## 🧠 El motor emocional: mood, valencia y arousal
 
@@ -87,7 +93,7 @@ YAMNet es una red neuronal preentrenada para la clasificación de audio. La docu
 
 En Music-Mood, YAMNet es una parte del motor de clasificación, no la única fuente de verdad.
 
-## 🎭 Los 9 moods
+## 🎭 Los 10 moods
 
 | Mood | Significado |
 |---|---|
@@ -100,6 +106,7 @@ En Music-Mood, YAMNet es una parte del motor de clasificación, no la única fue
 | 📼 Nostálgico | recuerdos, matices, reflexión |
 | 🎯 Concentración | foco, equilibrio, orden |
 | 🎉 Festivo | fiesta, entusiasmo, ligereza |
+| 🎄 Navidad | canciones navideñas, reconocidas por título, álbum, género y etiquetas de Last.fm; se quedan en Navidad todo el año |
 
 ## 📱 Funciones principales
 
@@ -111,6 +118,10 @@ En Music-Mood, YAMNet es una parte del motor de clasificación, no la única fue
 - ordenación por título, BPM, valencia y arousal
 - índice rápido lateral que sigue la ordenación: letras o rangos de BPM, valencia o energía
 - actualización manual de la biblioteca desde Ajustes cuando añades canciones
+- podcasts, audiolibros, grabaciones, tonos y notas de voz excluidos automáticamente
+- **elección de las carpetas** de la biblioteca (Ajustes → Datos): las carpetas excluidas no se muestran ni se analizan
+- **quitar canciones concretas** (pulsación larga → Quitar de la biblioteca) con "Deshacer" y recuperación desde el menú ⋮ del contador
+- **historial** de escuchas recientes agrupado por día, con "Reproducir todo"
 
 ### ▶️ Reproductor y mini-reproductor
 
@@ -120,6 +131,10 @@ En Music-Mood, YAMNet es una parte del motor de clasificación, no la única fue
 - toque en la notificación para volver a la canción en reproducción
 - pausa automática cuando empieza otro audio (llamada, vídeo, otra app) y al desconectar los auriculares
 - menú contextual para analizar el mood y cambiarlo manualmente
+- **temporizador**: 15, 30, 45, 60 minutos o final de la canción, con bajada gradual del volumen
+- **ecualizador**: desactivado, automático según el mood (una curva distinta para cada mood) o presets del teléfono
+- **fundido entre canciones**: 2, 4 o 6 segundos
+- gapless en los formatos que lo admiten (MP3 con metadatos, AAC/M4A)
 
 ### 🧠 Análisis del mood
 
@@ -189,9 +204,11 @@ El nuevo análisis solo rehace la parte de audio: **tus moods manuales y las eti
 - **etiquetas de Last.fm como segunda opinión sobre el mood**: la app lee las etiquetas de la comunidad de cada canción
   - Last.fm solo cuenta si su mood ya está entre los 3 primeros indicados por el audio
   - su efecto está limitado: como máximo 6 puntos porcentuales
+  - si la canción no tiene etiquetas, la app usa las del artista con la mitad de efecto (como máximo 3 puntos)
   - puedes **detener y reanudar** la lectura desde Ajustes o desde la notificación; el progreso se guarda
   - las canciones nuevas se leen automáticamente
   - la opción "Usar etiquetas de Last.fm" se puede desactivar en cualquier momento
+- cómo crear la API key de Last.fm: consulta la [Guía](https://lucatrombetta090-sys.github.io/Music-Mood/guide_es), disponible también en la app (menú → Guía)
 
 ### 🌍 Multilingüe
 
@@ -229,6 +246,31 @@ Ejemplos:
 - 💪 Workout prioriza energía alta, BPM alto o arousal elevado
 
 Si no hay suficientes canciones coherentes, la alternativa sigue limitada a moods compatibles. Las playlists respetan tus moods manuales.
+
+## 📻 Mood Radio y ♾️ Smart Mix
+
+- **Mood Radio**: cola infinita en un mood, con BPM coherente y de vez en cuando una canción de un mood cercano
+- **Smart Mix**: empieza en una canción y pasa poco a poco por moods cercanos; si saltas una canción en menos de 30 segundos el mix cambia de dirección
+- sin canciones escuchadas en las últimas 48 horas ni el mismo artista varias veces seguidas
+- se inician desde los iconos 📻 y ♾️ de arriba en la Biblioteca, el menú de la canción y Android Auto
+
+## 🚗 Android Auto
+
+Music-Mood está disponible en Android Auto con tres secciones:
+
+- **Moods**: todos los moods, con la Radio como primer elemento de cada uno
+- **Playlists**: las playlists automáticas
+- **Más**: Smart Mix, Mix aleatorio, Álbumes, Artistas, Géneros y Carpetas
+
+## 🎄 Navidad
+
+- mood Navidad todo el año, excluido del perfil, del arquetipo y del radar
+- del 15/11 al 6/1: chip Navidad el primero, tema navideño, nieve en la Biblioteca e icono con gorro
+- tema e icono configurables en Ajustes → Navidad (Automático, Siempre, Nunca); la nieve se puede desactivar aparte
+
+## 📖 Guía
+
+La guía de uso está disponible en la app (menú → Guía) y en línea: [Guía de Music-Mood](https://lucatrombetta090-sys.github.io/Music-Mood/guide_es).
 
 ## 🔐 Privacidad y datos locales
 
@@ -272,7 +314,7 @@ Compilación debug:
 ./gradlew assembleDebug
 ```
 
-## 📦 Estado actual (1.0.1)
+## 📦 Estado actual (1.5.0)
 
 La versión incluye:
 
@@ -292,13 +334,24 @@ La versión incluye:
 - italiano, inglés y español
 - imágenes de perfil e informe para compartir
 - firma estable mediante GitHub Actions
+- Android Auto
+- mood Navidad
+- Mood Radio y Smart Mix
+- tema, nieve e icono navideños
+- exclusión de podcasts y audiolibros y elección de las carpetas de la biblioteca
+- guía en la app
+- quitar canciones concretas
+- historial "Escuchadas recientemente"
+- temporizador
+- ecualizador (también automático según el mood) y fundido entre canciones
+- motor 1.5: BPM más precisos en baladas y canciones leídas a medio tempo, menos canciones pop en Romántico, etiquetas de Last.fm del artista como alternativa
 
 ## 🗺️ Próximos pasos
 
 - mejorar las playlists y las recomendaciones
-- afinar la estimación del BPM en las baladas
-- reforzar la correspondencia entre Last.fm y la biblioteca local
-- ampliar la documentación y las capturas de la tienda
+- reconocer mejor las baladas melancólicas
+- playlists inteligentes personalizables
+- actualizar las capturas de la tienda
 
 ## 👤 Autor
 

@@ -11,7 +11,7 @@ Music-Mood is not just a music player. It helps you discover **how your music fe
 With Music-Mood you can:
 
 - 🎧 explore your local music library
-- 🧠 classify songs into 9 musical moods, with a secondary mood when a song has two
+- 🧠 classify songs into 10 musical moods, including 🎄 Christmas, with a secondary mood when a song has two
 - ℹ️ understand **why** a song has its mood
 - 🤖 use YAMNet as an advanced audio classifier
 - 📍 visualize songs on the valence/arousal BubbleMap
@@ -22,6 +22,12 @@ With Music-Mood you can:
 - 🖼️ share profile and report images
 - 🌍 use the app in Italian, English or Spanish
 - 🔄 refresh and re-analyze your library without losing your choices
+- 📻 listen to endless music with **Mood Radio** and **Smart Mix**
+- 🚗 use the app on **Android Auto**
+- 📁 choose which folders to include in the library
+- 🚫 remove single songs from the library
+- 🕘 play songs again from your history
+- 🎚️ use equalizer, fade between songs and sleep timer
 
 ## 🧠 The emotional engine: mood, valence and arousal
 
@@ -87,7 +93,7 @@ YAMNet is a pre-trained neural network for audio classification. TensorFlow docu
 
 In Music-Mood, YAMNet is part of the classification engine, not the only source of truth.
 
-## 🎭 Supported moods
+## 🎭 Supported moods (10)
 
 | Mood | Meaning |
 |---|---|
@@ -100,6 +106,7 @@ In Music-Mood, YAMNet is part of the classification engine, not the only source 
 | 📼 Nostalgic | memories, nuance, reflection |
 | 🎯 Focus | concentration, balance, order |
 | 🎉 Party | celebration, excitement, lightness |
+| 🎄 Christmas | Christmas songs, recognized from title, album, genre and Last.fm tags; they stay in Christmas all year round |
 
 ## 📱 Main features
 
@@ -111,6 +118,10 @@ In Music-Mood, YAMNet is part of the classification engine, not the only source 
 - sorting by title, BPM, valence and arousal
 - side fast-scroll index that follows the sorting: letters, BPM, valence or energy ranges
 - manual library refresh from Settings when you add new songs
+- podcasts, audiobooks, recordings, ringtones and voice notes excluded automatically
+- **folder selection** for the library (Settings → Data): excluded folders are not shown or analyzed
+- **remove single songs** (long-press → Remove from library) with "Undo" and adding back from the ⋮ counter menu
+- recently played **history** grouped by day, with "Play all"
 
 ### ▶️ Player and mini-player
 
@@ -120,6 +131,10 @@ In Music-Mood, YAMNet is part of the classification engine, not the only source 
 - tap the notification to return to the playing song
 - automatic pause when another audio starts (call, video, other app) and when you unplug headphones
 - contextual menu for mood analysis and manual mood editing
+- **sleep timer**: 15, 30, 45, 60 minutes or end of song, with gradual volume fade
+- **equalizer**: off, automatic by mood (a different curve for each mood) or phone presets
+- **fade between songs**: 2, 4 or 6 seconds
+- gapless on supported formats (MP3 with metadata, AAC/M4A)
 
 ### 🧠 Mood analysis
 
@@ -189,9 +204,11 @@ Re-analysis only redoes the audio part: **your manual moods and Last.fm tags are
 - **Last.fm tags as a second opinion on mood**: the app reads community tags for each song
   - Last.fm only counts if its mood is already among the top 3 suggested by the audio
   - its effect is limited: at most 6 percentage points
+  - if a song has no tags, the app uses the artist's tags with half the effect (at most 3 points)
   - you can **stop and resume** the lookup from Settings or from the notification; progress is saved
   - new songs are looked up automatically
   - the "Use Last.fm tags" option can be turned off at any time
+- how to create a Last.fm API key: see the [Guide](https://lucatrombetta090-sys.github.io/Music-Mood/guide_en), also available in the app (menu → Guide)
 
 ### 🌍 Multilingual support
 
@@ -229,6 +246,31 @@ Examples:
 - 💪 Workout prioritizes high energy, high BPM or high arousal
 
 If there are not enough matching songs, the fallback still remains limited to compatible moods. Playlists respect your manual moods.
+
+## 📻 Mood Radio and ♾️ Smart Mix
+
+- **Mood Radio**: endless queue in one mood, with consistent BPM and now and then a song from a nearby mood
+- **Smart Mix**: starts from a song and slowly moves through nearby moods; if you skip a song within 30 seconds the mix changes direction
+- no songs played in the last 48 hours and no same artist several times in a row
+- start them from the 📻 and ♾️ icons at the top of the Library, the song menu and Android Auto
+
+## 🚗 Android Auto
+
+Music-Mood is available on Android Auto with three sections:
+
+- **Moods**: all moods, with Radio as the first item of each
+- **Playlists**: the automatic playlists
+- **More**: Smart Mix, Shuffle, Albums, Artists, Genres and Folders
+
+## 🎄 Christmas
+
+- Christmas mood all year round, excluded from profile, archetype and radar
+- from Nov 15 to Jan 6: Christmas chip first, Christmas theme, snow in the Library and Santa-hat icon
+- theme and icon configurable in Settings → Christmas (Automatic, Always, Never); snow can be turned off separately
+
+## 📖 Guide
+
+The user guide is available in the app (menu → Guide) and online: [Music-Mood Guide](https://lucatrombetta090-sys.github.io/Music-Mood/guide_en).
 
 ## 🔐 Privacy and local data
 
@@ -272,7 +314,7 @@ Debug build:
 ./gradlew assembleDebug
 ```
 
-## 📦 Current status (1.0.1)
+## 📦 Current status (1.5.0)
 
 The build includes:
 
@@ -292,13 +334,24 @@ The build includes:
 - Italian, English and Spanish support
 - shareable profile/report images
 - stable signing through GitHub Actions
+- Android Auto
+- Christmas mood
+- Mood Radio and Smart Mix
+- Christmas theme, snow and icon
+- podcast and audiobook exclusion and library folder selection
+- in-app guide
+- removal of single songs
+- "Recently played" history
+- sleep timer
+- equalizer (also automatic by mood) and fade between songs
+- engine 1.5: more accurate BPM on ballads and half-tempo songs, fewer pop songs in Romantic, Last.fm artist tags as fallback
 
 ## 🗺️ Roadmap
 
 - further improve playlists and recommendations
-- refine BPM estimation on ballads
-- strengthen Last.fm/local library matching
-- expand user documentation and store screenshots
+- better recognition of melancholic ballads
+- customizable smart playlists
+- update store screenshots
 
 ## 👤 Author
 

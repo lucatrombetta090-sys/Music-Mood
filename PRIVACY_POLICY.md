@@ -1,6 +1,6 @@
 # Privacy Policy — Music-Mood
 
-Data di efficacia: 22/10/2026
+Data di efficacia: 09/11/2026
 
 Music-Mood è un'app Android progettata per analizzare la libreria musicale locale dell'utente, classificare i brani per mood, generare statistiche personali, creare un profilo musicale e produrre report settimanali.
 
@@ -37,6 +37,12 @@ Quando il motore di analisi viene aggiornato, l'app può proporre di rianalizzar
 
 Né la ricarica né la rianalisi cancellano i mood scelti manualmente dall'utente o i dati Last.fm già raccolti.
 
+Music-Mood esclude automaticamente dalla libreria podcast, audiolibri, registrazioni, suonerie, note vocali e audio delle app di messaggistica.
+
+Dalle Impostazioni l'utente può scegliere quali cartelle includere nella libreria. I brani delle cartelle escluse non vengono mostrati, riprodotti né analizzati e le loro analisi vengono cancellate dal dispositivo. L'elenco delle cartelle escluse è salvato solo nelle preferenze locali dell'app.
+
+L'utente può anche escludere singoli brani dalla libreria e reinserirli in seguito. I brani esclusi non vengono mostrati, riprodotti né analizzati e le loro analisi vengono cancellate dal dispositivo. L'elenco dei brani esclusi (identificativo locale, titolo e artista, per mostrarlo all'utente) è salvato solo nelle preferenze locali dell'app.
+
 ## 4. Analisi mood
 
 Music-Mood può analizzare i brani locali per attribuire un mood musicale.
@@ -53,6 +59,7 @@ L'app può salvare localmente:
 - eventuale mood modificato manualmente dall'utente
 - punteggi di tutti i mood, mood secondario e motore di analisi usato
 - mood dedotto dai tag Last.fm e stato della lettura Last.fm, se l'opzione è attiva
+- indicazione se il brano è natalizio, ricavata da titolo, album, genere, tag Last.fm o scelta manuale dell'utente
 
 Questi dati sono usati solo per le funzionalità interne dell'app, come libreria, player, spiegazione "Perché questo mood?", BubbleMap, statistiche, profilo musicale, playlist automatiche e Weekly Mood Report.
 
@@ -96,6 +103,10 @@ Il report può includere:
 
 I report sono conservati localmente sul dispositivo.
 
+Le funzioni Mood Radio e Smart Mix conservano localmente l'elenco dei brani ascoltati nelle ultime 48 ore, per non riproporli subito. L'elenco contiene solo l'identificativo locale del brano e l'orario di ascolto e non lascia il dispositivo.
+
+La cronologia "Ascoltati di recente" conserva localmente gli ultimi brani ascoltati (fino a 200), anche quelli avviati da Android Auto, con l'identificativo locale del brano e l'orario di ascolto. La cronologia non lascia il dispositivo e l'utente può svuotarla in qualsiasi momento.
+
 ## 9. Profilo musicale personale
 
 Music-Mood può generare un profilo musicale personale basato sui brani analizzati.
@@ -110,6 +121,8 @@ Il profilo può includere:
 - suggerimenti musicali giornalieri
 
 Questi dati sono generati localmente e usati solo per le funzionalità dell'app.
+
+I brani natalizi non vengono usati per archetipo, fingerprint emotivo e mood principali del profilo.
 
 ## 10. Calibrazione del classificatore
 
@@ -135,6 +148,12 @@ Music-Mood può generare playlist automatiche basate su mood, valenza, arousal e
 Le playlist sono create localmente usando i dati musicali già presenti nell'app.
 
 Le playlist non vengono inviate a un backend proprietario.
+
+## 11-bis. Android Auto
+
+Se l'utente collega il telefono a un'auto compatibile, Music-Mood mostra su Android Auto la libreria, i mood, le playlist e le informazioni dei brani (titolo, artista, album, mood).
+
+Questi dati passano dal telefono all'auto tramite Android Auto e non vengono inviati a server di Music-Mood. L'uso di Android Auto è regolato dalle condizioni e dalla privacy policy di Google.
 
 ## 12. Integrazione opzionale con Last.fm
 
@@ -170,12 +189,19 @@ Il trattamento dei dati da parte di Last.fm è regolato dalle policy e dai termi
 
 Se l'utente ha configurato Last.fm e l'opzione "Usa i tag di Last.fm" è attiva (attiva di default), Music-Mood può chiamare in background l'API Last.fm (metodo track.getTopTags) per ciascun brano della libreria, inviando titolo del brano, nome dell'artista e l'API key Last.fm dell'utente.
 
+Se un brano non ha tag utili, l'app può chiamare il metodo artist.getTopTags inviando soltanto il nome dell'artista e l'API key. Ogni artista viene richiesto al massimo una volta per ciclo di lettura. Il mood dedotto dai tag dell'artista pesa la metà di quello dedotto dai tag del brano e non viene mai usato per riconoscere i brani natalizi.
+
 L'app riceve i tag della community associati al brano (ad esempio "melancholic", "party") e salva localmente soltanto:
 
 - il mood dedotto da questi tag
-- lo stato della lettura (non ancora letto, letto, nessun tag utile, errore da riprovare), usato per riprendere dai brani mancanti
+- l'indicazione se tra i tag sono presenti tag natalizi (ad esempio "christmas")
+- lo stato della lettura (non ancora letto, letto, mood dai tag dell'artista, nessun tag utile, errore da riprovare), usato per riprendere dai brani mancanti
 
 I tag non vengono conservati.
+
+Con l'aggiornamento alla versione 1.2.0 i tag dei brani già letti vengono riletti una volta, per ricavare l'indicazione sui brani natalizi.
+
+Con l'aggiornamento alla versione 1.5.0, per i brani già letti senza tag utili vengono richiesti una volta i tag dell'artista.
 
 L'utente può interrompere e riprendere la lettura in qualsiasi momento, da Impostazioni o dalla notifica di avanzamento. Disattivando l'opzione, la lettura si ferma e i mood dedotti da Last.fm vengono cancellati.
 
@@ -214,6 +240,10 @@ Le lingue supportate sono italiano, inglese e spagnolo.
 
 La scelta lingua viene salvata nelle preferenze locali dell'app e viene usata per mostrare interfaccia, testi, contenuti informativi e documentazione in-app nella lingua selezionata.
 
+Music-Mood salva localmente anche le preferenze sull'aspetto natalizio (tema natalizio automatico, sempre o mai; neve animata). In base a queste preferenze l'app può cambiare la propria icona nel launcher del dispositivo. Il cambio avviene sul dispositivo e non comporta l'invio di dati.
+
+Music-Mood salva localmente anche le preferenze audio: preset dell'equalizzatore (disattivato, automatico per mood o preset del telefono) e durata della dissolvenza tra i brani. L'equalizzatore usa gli effetti audio di sistema di Android e agisce solo sul dispositivo. Lo sleep timer non viene salvato: si azzera quando l'app viene chiusa dal sistema.
+
 ## 15. Finalità del trattamento
 
 I dati sono trattati per:
@@ -235,6 +265,12 @@ I dati sono trattati per:
 - recuperare copertine album da servizi esterni pubblici
 - migliorare l'esperienza utente
 - consentire la condivisione manuale di profilo o report
+- escludere dalla libreria podcast, audiolibri e le cartelle scelte dall'utente
+- proporre ascolti continui per mood o a partire da un brano (Mood Radio e Smart Mix)
+- mostrare libreria e controlli di riproduzione su Android Auto
+- escludere e reinserire singoli brani della libreria
+- mostrare la cronologia degli ascolti e permettere di riascoltare i brani
+- applicare equalizzatore, dissolvenza tra i brani e sleep timer
 
 ## 16. Conservazione dei dati
 
@@ -254,6 +290,13 @@ Possono essere conservati localmente:
 - mood modificati manualmente dall'utente
 - dati di calibrazione
 - dati aggregati del profilo musicale
+- indicazione dei brani natalizi
+- elenco dei brani ascoltati nelle ultime 48 ore (Mood Radio e Smart Mix)
+- elenco delle cartelle escluse dalla libreria
+- preferenze di tema natalizio e neve
+- cronologia degli ascolti recenti (fino a 200 brani)
+- elenco dei brani esclusi dalla libreria
+- preferenze audio (equalizzatore e dissolvenza)
 
 I dati rimangono sul dispositivo fino a quando l'utente elimina i dati dell'app, disinstalla l'app o usa eventuali funzioni di cancellazione disponibili.
 
@@ -265,7 +308,7 @@ Music-Mood non usa un backend proprietario per elaborare mood, report, profilo o
 
 Alcune funzionalità dell'app possono comportare richieste verso servizi esterni:
 
-- **Last.fm**, solo se l'utente configura l'integrazione opzionale: quando preme Aggiorna Last.fm e, se l'opzione "Usa i tag di Last.fm" è attiva, in background per leggere i tag dei brani (titolo e artista)
+- **Last.fm**, solo se l'utente configura l'integrazione opzionale: quando preme Aggiorna Last.fm e, se l'opzione "Usa i tag di Last.fm" è attiva, in background per leggere i tag dei brani (titolo e artista) e, per i brani senza tag, quelli dell'artista (solo il nome dell'artista)
 - **Apple iTunes Search API**, per recuperare copertine album, inviando titolo e artista del brano
 - **Deezer Search API**, come fallback per recuperare copertine album quando iTunes non restituisce risultati, inviando titolo e artista del brano
 
@@ -332,12 +375,19 @@ L'utente può:
 - resettare la calibrazione del classificatore
 - evitare di usare la condivisione di profilo o report
 - lavorare in modalità offline per evitare il recupero delle copertine album da servizi esterni
+- scegliere quali cartelle includere nella libreria
+- disattivare il tema natalizio, l'icona natalizia e la neve
+- escludere singoli brani dalla libreria e reinserirli
+- svuotare la cronologia degli ascolti
+- disattivare equalizzatore e dissolvenza
 
 ## 24. Privacy Policy online
 
 La Privacy Policy ufficiale di Music-Mood è disponibile online: [Privacy Policy online](https://lucatrombetta090-sys.github.io/Music-Mood/PRIVACY_POLICY)
 
 Una copia della Privacy Policy può essere visualizzata anche nella schermata Info app.
+
+La sezione Guida dell'app spiega come usare le funzioni principali e come configurare Last.fm.
 
 ## 25. Modifiche a questa informativa
 
@@ -346,6 +396,10 @@ Questa Privacy Policy può essere aggiornata per riflettere cambiamenti dell'app
 In caso di modifiche rilevanti, la data di efficacia sarà aggiornata.
 
 **Versione 1.0.1:** rimossa l'analisi dei testi dei brani. L'app non contatta più il servizio LRCLIB e, con l'aggiornamento, i punteggi dei testi calcolati dalle versioni precedenti vengono cancellati dal dispositivo.
+
+**Versione 1.2.0:** nuovo mood Natale (riconosciuto da titolo, album, genere, tag Last.fm o scelta manuale), Mood Radio e Smart Mix con memoria locale degli ascolti delle ultime 48 ore, sezione su Android Auto, tema e icona natalizi, esclusione automatica di podcast e audiolibri e scelta delle cartelle da includere nella libreria. Nessun nuovo dato viene inviato all'esterno.
+
+**Versione 1.5.0:** esclusione di singoli brani dalla libreria, cronologia degli ascolti recenti, sleep timer, equalizzatore e dissolvenza tra i brani (preferenze salvate solo sul dispositivo). Per i brani senza tag Last.fm l'app può leggere i tag dell'artista, inviando solo il nome dell'artista; il loro effetto sul mood è dimezzato.
 
 ## 26. Contatti
 

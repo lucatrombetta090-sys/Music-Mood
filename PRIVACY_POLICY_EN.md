@@ -1,6 +1,6 @@
 # Privacy Policy — Music-Mood
 
-Effective date: 22/10/2026
+Effective date: 09/11/2026
 
 Music-Mood is an Android app designed to analyze the user's local music library, classify songs by mood, generate personal statistics, create a personal music profile and produce weekly reports.
 
@@ -37,6 +37,12 @@ When the analysis engine is updated, the app may offer to re-analyze the library
 
 Neither refresh nor re-analysis deletes the moods manually chosen by the user or the Last.fm data already collected.
 
+Music-Mood automatically excludes podcasts, audiobooks, recordings, ringtones, voice notes and messaging app audio from the library.
+
+From Settings, the user can choose which folders to include in the library. Songs in excluded folders are not shown, played or analyzed, and their analysis data is deleted from the device. The list of excluded folders is stored only in the app's local preferences.
+
+The user can also remove single songs from the library and add them back later. Removed songs are not shown, played or analyzed, and their analysis data is deleted from the device. The list of removed songs (local identifier, title and artist, to show it to the user) is stored only in the app's local preferences.
+
 ## 4. Mood analysis
 
 Music-Mood may analyze local songs to assign a musical mood.
@@ -53,6 +59,7 @@ The app may store locally:
 - optional mood manually changed by the user
 - scores of all moods, secondary mood and analysis engine used
 - mood inferred from Last.fm tags and Last.fm lookup status, if the option is enabled
+- whether the song is a Christmas song, based on title, album, genre, Last.fm tags or the user's manual choice
 
 This data is used only for internal app features, such as library, player, the "Why this mood?" explanation, BubbleMap, statistics, music profile, automatic playlists and Weekly Mood Report.
 
@@ -96,6 +103,10 @@ The report may include:
 
 Reports are stored locally on the device.
 
+Mood Radio and Smart Mix keep locally the list of songs played in the last 48 hours, so they are not suggested again right away. The list only contains the local song identifier and the listening time and never leaves the device.
+
+The "Recently played" history keeps locally the last songs played (up to 200), including those started from Android Auto, with the local song identifier and the listening time. The history never leaves the device and the user can clear it at any time.
+
 ## 9. Personal music profile
 
 Music-Mood may generate a personal music profile based on analyzed songs.
@@ -110,6 +121,8 @@ The profile may include:
 - daily music suggestions
 
 This data is generated locally and used only for app features.
+
+Christmas songs are not used for the profile archetype, emotional fingerprint and top moods.
 
 ## 10. Classifier calibration
 
@@ -135,6 +148,12 @@ Music-Mood may generate automatic playlists based on mood, valence, arousal and 
 Playlists are created locally using music data already present in the app.
 
 Playlists are not sent to a proprietary backend.
+
+## 11-bis. Android Auto
+
+If the user connects the phone to a compatible car, Music-Mood shows the library, moods, playlists and song information (title, artist, album, mood) on Android Auto.
+
+This data goes from the phone to the car through Android Auto and is not sent to any Music-Mood server. Use of Android Auto is governed by Google's terms and privacy policy.
 
 ## 12. Optional Last.fm integration
 
@@ -170,12 +189,19 @@ Data processing by Last.fm is governed by Last.fm policies and terms of service,
 
 If the user has configured Last.fm and the "Use Last.fm tags" option is enabled (enabled by default), Music-Mood may call the Last.fm API in the background (track.getTopTags method) for each song in the library, sending the song title, artist name and the user's Last.fm API key.
 
+If a song has no useful tags, the app may call the artist.getTopTags method, sending only the artist name and the API key. Each artist is requested at most once per lookup run. The mood inferred from artist tags has half the weight of the one inferred from song tags and is never used to recognize Christmas songs.
+
 The app receives the community tags associated with the song (for example "melancholic", "party") and stores locally only:
 
 - the mood inferred from these tags
-- the lookup status (not yet read, read, no useful tags, error to retry), used to resume from the remaining songs
+- whether the tags include Christmas tags (for example "christmas")
+- the lookup status (not yet read, read, mood from artist tags, no useful tags, error to retry), used to resume from the remaining songs
 
 Tags are not stored.
+
+With the update to version 1.2.0, the tags of songs already read are read again once, to determine whether they are Christmas songs.
+
+With the update to version 1.5.0, the artist tags are requested once for songs already read without useful tags.
 
 The user can stop and resume the lookup at any time, from Settings or from the progress notification. Turning the option off stops the lookup and deletes the moods inferred from Last.fm.
 
@@ -214,6 +240,10 @@ Supported languages are Italian, English and Spanish.
 
 The selected language is stored in local app preferences and used to display the interface, texts, informational content and in-app documentation in the selected language.
 
+Music-Mood also stores locally the Christmas look preferences (Christmas theme automatic, always or never; animated snow). Based on these preferences, the app may change its own icon in the device launcher. The change happens on the device and involves no data transfer.
+
+Music-Mood also stores locally the audio preferences: equalizer preset (off, automatic by mood or phone presets) and fade length between songs. The equalizer uses Android system audio effects and works only on the device. The sleep timer is not stored: it resets when the system closes the app.
+
 ## 15. Purposes of processing
 
 Data is processed to:
@@ -235,6 +265,12 @@ Data is processed to:
 - retrieve album artwork from public external services
 - improve user experience
 - allow manual sharing of profile or report
+- exclude podcasts, audiobooks and user-selected folders from the library
+- offer continuous listening by mood or starting from a song (Mood Radio and Smart Mix)
+- show the library and playback controls on Android Auto
+- remove and add back single songs in the library
+- show the listening history and let the user play songs again
+- apply equalizer, fade between songs and sleep timer
 
 ## 16. Data retention
 
@@ -254,6 +290,13 @@ The app may locally store:
 - user manual mood changes
 - calibration data
 - aggregated music profile data
+- Christmas song indication
+- list of songs played in the last 48 hours (Mood Radio and Smart Mix)
+- list of folders excluded from the library
+- Christmas theme and snow preferences
+- recently played history (up to 200 songs)
+- list of songs removed from the library
+- audio preferences (equalizer and fade)
 
 Data remains on the device until the user deletes app data, uninstalls the app or uses available deletion features.
 
@@ -265,7 +308,7 @@ Music-Mood does not use a proprietary backend to process moods, reports, profile
 
 Some app features may involve requests to external services:
 
-- **Last.fm**, only if the user configures the optional integration: when the user presses Refresh Last.fm and, if the "Use Last.fm tags" option is enabled, in the background to read song tags (title and artist)
+- **Last.fm**, only if the user configures the optional integration: when the user presses Refresh Last.fm and, if the "Use Last.fm tags" option is enabled, in the background to read song tags (title and artist) and, for songs without tags, artist tags (artist name only)
 - **Apple iTunes Search API**, to retrieve album artwork, sending song title and artist
 - **Deezer Search API**, as fallback to retrieve album artwork when iTunes returns no results, sending song title and artist
 
@@ -332,12 +375,19 @@ The user can:
 - reset classifier calibration
 - avoid using profile or report sharing
 - work in offline mode to avoid retrieving album artwork from external services
+- choose which folders to include in the library
+- turn off the Christmas theme, Christmas icon and snow
+- remove single songs from the library and add them back
+- clear the listening history
+- turn off equalizer and fade
 
 ## 24. Online Privacy Policy
 
-The official Music-Mood Privacy Policy is available online: [Privacy Policy online](https://lucatrombetta090-sys.github.io/Music-Mood/privacy_policy)
+The official Music-Mood Privacy Policy is available online: [Privacy Policy online](https://lucatrombetta090-sys.github.io/Music-Mood/PRIVACY_POLICY_EN)
 
 A copy of the Privacy Policy may also be viewed in the app Info screen.
+
+The app Guide section explains how to use the main features and how to set up Last.fm.
 
 ## 25. Changes to this policy
 
@@ -346,6 +396,10 @@ This Privacy Policy may be updated to reflect changes to the app, features or le
 In case of relevant changes, the effective date will be updated.
 
 **Version 1.0.1:** song lyrics analysis has been removed. The app no longer contacts the LRCLIB service and, with the update, lyrics scores calculated by previous versions are deleted from the device.
+
+**Version 1.2.0:** new Christmas mood (recognized from title, album, genre, Last.fm tags or manual choice), Mood Radio and Smart Mix with a local record of the last 48 hours of listening, Android Auto section, Christmas theme and icon, automatic exclusion of podcasts and audiobooks and choice of the folders to include in the library. No new data is sent outside the device.
+
+**Version 1.5.0:** removal of single songs from the library, recently played history, sleep timer, equalizer and fade between songs (preferences stored only on the device). For songs without Last.fm tags the app may read the artist tags, sending only the artist name; their effect on mood is halved.
 
 ## 26. Contact
 
