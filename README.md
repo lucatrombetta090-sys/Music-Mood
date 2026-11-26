@@ -1,60 +1,49 @@
 # 🎵 Music-Mood
 
-**Music-Mood** è un'app Android che analizza la libreria musicale locale e trasforma ogni brano in una piccola mappa emotiva: mood, BPM, tonalità, valenza, arousal, profilo musicale personale, BubbleMap e Weekly Mood Report.
+**Music-Mood** è un'app Android che analizza la libreria musicale locale e trasforma ogni brano in una piccola mappa emotiva: mood, BPM, tonalità, valenza, arousal, profilo musicale personale, BubbleMap e il riepilogo **Il tuo mood** per settimana, mese e anno.
 
 L'obiettivo è semplice: **ascoltare la tua musica in modo più intelligente, personale e visivo**.
 
 ## ✨ Perché installarla
-
 Music-Mood non è solo un player musicale. È un'app per scoprire **come suona emotivamente la tua libreria**.
 
 Con Music-Mood puoi:
-
-- 🎧 esplorare i tuoi brani locali
+- 🎧 esplorare i tuoi brani locali e **cercarli** per brano, artista, album, genere e anno
 - 🧠 classificare i brani in 10 mood musicali, compreso 🎄 Natale, con un mood secondario quando il brano ne ha due
 - ℹ️ capire **perché** un brano ha quel mood
 - 🤖 usare YAMNet come classificatore avanzato
 - 📍 visualizzare i brani nella BubbleMap valenza/arousal
 - 📊 generare statistiche aggregate ed esportarle in CSV
 - 🧬 costruire il tuo profilo musicale personale
-- 🎯 calibrare il classificatore sui tuoi gusti
-- 📆 creare un Weekly Mood Report
-- 🖼️ condividere immagini del profilo e del report
+- 🎉 rivedere i tuoi ascolti con **Il tuo mood**: settimana, mese e anno
+- 🖼️ condividere immagini del profilo e dei riepiloghi
 - 🌍 usare l'app in italiano, inglese o spagnolo
-- 🔄 ricaricare e rianalizzare la libreria senza perdere le tue scelte
 - 📻 ascoltare musica senza fine con **Mood Radio** e **Smart Mix**
+- 📡 ascoltare la **Radio Internet** scelta per mood
+- 🎚️ usare equalizzatore, **crossfade**, dissolvenza, **normalizzazione del volume** e sleep timer
+- 🧩 controllare la musica dal **widget** della schermata Home
 - 🚗 usare l'app su **Android Auto**
-- 📁 scegliere quali cartelle includere nella libreria
-- 🚫 togliere dalla libreria singoli brani
-- 🕘 riascoltare i brani dalla cronologia
-- 🎚️ usare equalizzatore, dissolvenza tra i brani e sleep timer
+- 🎶 creare le tue playlist
+- 💾 fare backup e ripristino di analisi e playlist
 
 ## 🧠 Il cuore dell'app: mood, valenza e arousal
-
 Music-Mood interpreta ogni brano usando un modello emozionale bidimensionale basato su **valenza** e **arousal**.
 
 ### 💜 Valenza
-
-La **valenza** indica la qualità edonica di uno stimolo musicale: quanto un brano tende a essere percepito come positivo, piacevole, luminoso oppure negativo, cupo, malinconico.
-
-In Music-Mood la valenza viene rappresentata come un asse continuo:
+La **valenza** indica quanto un brano tende a essere percepito come positivo, piacevole, luminoso oppure negativo, cupo, malinconico.
 
 ```
 negativo  ─────────────── positivo
 ```
 
 ### ⚡ Arousal
-
-L'**arousal** rappresenta il livello di attivazione o intensità: quanto un brano è calmo, rilassato, morbido oppure energico, intenso, attivante.
-
-In Music-Mood l'arousal viene rappresentato come un asse continuo:
+L'**arousal** rappresenta il livello di attivazione: quanto un brano è calmo e morbido oppure energico e intenso.
 
 ```
 calmo  ─────────────── intenso
 ```
 
 ### 🫧 BubbleMap
-
 La **BubbleMap** usa questi due assi per posizionare i brani in uno spazio emotivo continuo:
 
 ```
@@ -70,26 +59,23 @@ Valenza negativa  ───────┼───────  Valenza positiv
 ```
 
 Esempi intuitivi:
-
 - 😔 un brano malinconico tende ad avere **valenza negativa** e **arousal basso**
 - 🔥 un brano aggressivo tende ad avere **valenza negativa** e **arousal alto**
 - ☀️ un brano positivo tende ad avere **valenza positiva**
 - 🌿 un brano rilassato tende ad avere **arousal basso**
 
-Questa impostazione si ispira al modello circomplesso delle emozioni, in cui gli stati emotivi possono essere descritti come combinazione di valenza e arousal. Approfondimenti utili: [Capire le emozioni per vivere meglio - Psicologia Contemporanea](https://www.psicologiacontemporanea.it/blog/capire-le-emozioni-vivere-meglio/), [Arousal - State of Mind](https://www.stateofmind.it/arousal/) e [Circumplex Model of Affect: Valence and Arousal Explained](https://psychologyfanatic.com/circumplex-model-of-arousal-and-valence/).
+Questa impostazione si ispira al modello circomplesso delle emozioni. Approfondimenti: [Capire le emozioni per vivere meglio - Psicologia Contemporanea](https://www.psicologiacontemporanea.it/blog/capire-le-emozioni-vivere-meglio/), [Arousal - State of Mind](https://www.stateofmind.it/arousal/) e [Circumplex Model of Affect: Valence and Arousal Explained](https://psychologyfanatic.com/circumplex-model-of-arousal-and-valence/).
 
 ## 🤖 Classificazione avanzata con YAMNet
-
 Music-Mood integra un approccio ibrido:
-
-- **YAMNet** per supportare la classificazione audio avanzata
+- **YAMNet** per la classificazione audio avanzata
 - **DSP locale** per BPM, tonalità, valenza, arousal e fallback
 - **regole musicali** per i casi difficili: i brani dance non finiscono tra i mood calmi e le ballate lente non vengono lette come energiche
-- **tag Last.fm** come secondo parere opzionale
+- **tag MusicBrainz** come secondo parere opzionale
 - **calibrazione personalizzata** per adattare il modello alla tua libreria
 - **mood manuale** per correggere il risultato quando vuoi decidere tu
 
-YAMNet è una rete neurale pre-addestrata per la classificazione audio. La documentazione TensorFlow descrive YAMNet come un modello in grado di predire 521 classi audio basate sul corpus AudioSet e costruito su architettura MobileNetV1 depthwise-separable convolution. Vedi: [Sound classification with YAMNet - TensorFlow Hub](https://www.tensorflow.org/hub/tutorials/yamnet) e [YAMNet README - TensorFlow Models](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet).
+YAMNet è una rete neurale pre-addestrata che riconosce 521 classi audio del corpus AudioSet. Vedi: [Sound classification with YAMNet - TensorFlow Hub](https://www.tensorflow.org/hub/tutorials/yamnet) e [YAMNet README - TensorFlow Models](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet).
 
 In Music-Mood YAMNet è una parte del motore di classificazione, non l'unica fonte di verità.
 
@@ -106,257 +92,156 @@ In Music-Mood YAMNet è una parte del motore di classificazione, non l'unica fon
 | 📼 Nostalgico | ricordi, memoria, sfumature |
 | 🎯 Concentrazione | focus, equilibrio, ordine |
 | 🎉 Festivo | party, entusiasmo, leggerezza |
-| 🎄 Natale | brani natalizi, riconosciuti da titolo, album, genere e tag Last.fm; restano in Natale tutto l'anno |
+| 🎄 Natale | brani natalizi, riconosciuti da titolo, album, genere e tag MusicBrainz; restano in Natale tutto l'anno |
 
 ## 📱 Funzionalità principali
 
 ### 🎧 Libreria musicale locale
-
-- lettura della libreria audio locale
 - sezioni per brani, artisti, album, generi, anni e cartelle
-- navigazione per cartelle
-- ordinamento per titolo, BPM, valenza e arousal
-- indice rapido laterale che segue l'ordinamento: lettere, fasce di BPM, valenza o energia
-- ricarica manuale della libreria da Impostazioni quando aggiungi nuovi brani
+- **ricerca** (lente sopra "Analizza tutto") per brani, artisti, album, generi e anni, senza distinzione di maiuscole e accenti
+- ordinamento per titolo, BPM, valenza e arousal, con indice rapido laterale
 - podcast, audiolibri, registrazioni, suonerie e note vocali esclusi automaticamente
-- **scelta delle cartelle** da includere nella libreria (Impostazioni → Dati): le cartelle escluse non vengono mostrate né analizzate
-- **esclusione di singoli brani** (pressione lunga → Escludi dalla libreria) con "Annulla" e reinserimento dal menu ⋮ del contatore
-- **cronologia** degli ultimi ascolti divisa per giorno, con "Riproduci tutto"
+- scelta delle cartelle da includere ed esclusione di singoli brani, gestibile anche da Impostazioni → Dati
+- messaggio chiaro quando sul telefono non ci sono brani
+- cronologia degli ultimi ascolti divisa per giorno
 
-### ▶️ Player e mini-player
-
-- player integrato full-screen
-- mini-player persistente
-- artwork locale/remoto
+### ▶️ Player, mini-player e widget
+- player a schermo intero e mini-player sempre visibile
 - tocco sulla notifica per tornare al brano in riproduzione
-- pausa automatica quando parte un altro audio (chiamata, video, altra app) e quando stacchi le cuffie
-- menu contestuale per analisi mood e modifica mood manuale
-- **sleep timer**: 15, 30, 45, 60 minuti o fine del brano, con abbassamento graduale del volume
-- **equalizzatore**: disattivato, automatico per mood (curva diversa per ogni mood) o preset del telefono
+- pausa automatica quando parte un altro audio e quando stacchi le cuffie
+- **sleep timer**: 15, 30, 45, 60 minuti o fine del brano
+- **equalizzatore**: disattivato, automatico per mood o preset del telefono
+- **crossfade** di 3, 6 o 9 secondi: i brani si sovrappongono senza pause
 - **dissolvenza tra i brani**: 2, 4 o 6 secondi
-- gapless sui formati che lo supportano (MP3 con metadati, AAC/M4A)
+- **normalizzazione del volume** con ReplayGain o stima locale
+- **widget** per la schermata Home con copertina, mood, controlli, Radio e Smart Mix
+- gapless sui formati che lo supportano
+
+### 📡 Radio Internet
+- stazioni scelte per mood dall'archivio pubblico radio-browser.info
+- Avanti/Indietro per passare tra le stazioni, anche da notifica, widget, Bluetooth e Android Auto
 
 ### 🧠 Analisi mood
-
-- classificazione automatica del mood
-- mood secondario, quando il brano ne ha due vicini
-- valenza e arousal
-- BPM stimato
-- tonalità e modo maggiore/minore
+- classificazione automatica del mood, con mood secondario quando il brano ne ha due vicini
+- valenza, arousal, BPM stimato, tonalità e modo
 - supporto a YAMNet e DSP fallback
-- **"Perché questo mood?"**: per ogni brano mostra i primi 3 mood in percentuale, i fattori audio che hanno pesato, la posizione nella BubbleMap e l'effetto di Last.fm
+- **"Perché questo mood?"**: i primi 3 mood in percentuale, i fattori audio che hanno pesato, la posizione nella BubbleMap e l'effetto dei tag MusicBrainz
 
 ### 🏷️ Mood manuale
-
-Puoi correggere un brano manualmente. **Il mood scelto da te ha sempre la precedenza**: statistiche, profilo, BubbleMap e playlist automatiche lo usano subito. Rimuovendo la correzione torni al mood calcolato.
-
-Priorità logica:
-
-1. mood scelto manualmente
-2. mood calcolato dall'audio, eventualmente corretto da Last.fm
-3. fallback
+**Il mood scelto da te ha sempre la precedenza**: statistiche, profilo, BubbleMap e playlist lo usano subito. Rimuovendo la correzione torni al mood calcolato.
 
 ### 🔄 Rianalisi della libreria
+Quando il motore di analisi migliora, l'app propone di rianalizzare la libreria, subito o più tardi da Impostazioni. La rianalisi rifà solo la parte audio: **mood scelti da te e tag già letti restano salvati**.
 
-Quando il motore di analisi migliora, l'app propone di rianalizzare la libreria. Puoi farlo subito con **"Aggiorna ora"** o più tardi, anche da Impostazioni con **"Rianalizza la libreria"**.
-
-La rianalisi rifà solo la parte audio: **mood scelti da te e tag Last.fm restano salvati**.
-
-### 🫧 BubbleMap
-
-- mappa visuale dei brani nello spazio valenza/arousal
-- assi positività/intensità
-- label mood localizzate
-- tap sulle bolle per vedere titolo, artista e mood
-
-### 📊 Stats
-
-- distribuzione mood
-- metriche aggregate
-- BPM medio
-- valenza media
-- arousal medio
-- tonalità più frequente
-- top artisti
-- export CSV con mood, mood secondario, mood manuale, punteggi e stato Last.fm
+### 📊 Stats e 🫧 BubbleMap
+- distribuzione dei mood, BPM medio, valenza e arousal medi, tonalità più frequente, top artisti
+- export CSV
+- BubbleMap con tocco sulle bolle per vedere titolo, artista e mood
 
 ### 🧬 Profilo musicale personale
-
 - archetipo musicale dominante
 - fingerprint emotivo radar
-- top mood
-- top artist
-- suggerimento giornaliero
 - condivisione immagine profilo
 
-### 📆 Weekly Mood Report
+### 🎉 Il tuo mood: settimana, mese e anno
+- un'unica schermata con le viste **Settimana · Mese · Anno** e le frecce per i periodi precedenti
+- mood dominante, distribuzione dei mood, ascolti, tempo di ascolto stimato, brani diversi e BPM medio
+- grafico per giorni, settimane o mesi, con il periodo più ascoltato e quello più energico
+- confronto con il periodo precedente
+- brani e artisti più ascoltati, con copertina e foto dell'artista
+- immagine da condividere per ogni periodo
+- notifica del lunedì con il riepilogo della settimana appena finita
+- sostituisce il Weekly Report delle versioni precedenti
 
-- riepilogo settimanale degli ascolti
-- mood dominante della settimana
-- distribuzione settimanale
-- confronto con settimana precedente
-- condivisione immagine report
+### 🎶 Playlist
+- playlist automatiche mood-safe: ogni preset usa mood ammessi, mood bloccati e filtri su arousal, BPM e valenza
+- **Per te adesso**
+- playlist create da te
 
-### 🌐 Last.fm opzionale
+### 🌐 MusicBrainz e ListenBrainz (facoltativi)
+- **tag MusicBrainz** come secondo parere sul mood, senza account, con Interrompi/Riprendi
+- **account ListenBrainz** per importare i tuoi ascolti con **Aggiorna ascolti** in Impostazioni; contano nei mood di "Il tuo mood"
 
-- configurazione manuale username/API key
-- ascolti recenti nel Weekly Report, con aggiornamento manuale
-- **tag Last.fm come secondo parere sul mood**: l'app legge i tag della community per ogni brano
-  - Last.fm conta solo se il suo mood è già tra i primi 3 indicati dall'audio
-  - il suo effetto è limitato: al massimo 6 punti percentuali
-  - se il brano non ha tag, l'app usa quelli dell'artista con effetto dimezzato (al massimo 3 punti)
-  - puoi **interrompere e riprendere** la lettura da Impostazioni o dalla notifica; il lavoro fatto resta salvato
-  - i brani nuovi vengono letti automaticamente
-  - l'opzione "Usa i tag di Last.fm" si può disattivare in qualsiasi momento
-- come creare l'API key Last.fm: vedi la [Guida](https://lucatrombetta090-sys.github.io/Music-Mood/guide), disponibile anche nell'app (menu → Guida)
+### 💾 Backup e ripristino
+- backup in un file di analisi, mood scelti da te e playlist
+- ripristino ed export CSV da Impostazioni
 
 ### 🌍 Multilingua
+🇮🇹 Italiano · 🇬🇧 English · 🇪🇸 Español
 
-Music-Mood supporta:
-
-- 🇮🇹 Italiano
-- 🇬🇧 English
-- 🇪🇸 Español
-
-Al primo avvio l'app mostra la scelta lingua **prima della richiesta dei permessi**. Il default è l'italiano.
+Al primo avvio l'app mostra la scelta della lingua **prima della richiesta dei permessi**. Il default è l'italiano.
 
 ## 🎯 Calibrazione personalizzata
-
-Music-Mood può adattare il classificatore ai tuoi gusti musicali.
-
-La calibrazione usa la libreria già analizzata per spostare i centroidi del classificatore rispetto al tuo profilo medio.
-
+La calibrazione usa la libreria già analizzata per adattare il classificatore al tuo profilo medio.
 - 0.0 = nessuna calibrazione
 - 0.5 = calibrazione bilanciata
 - 1.0 = massima adattabilità
 
-Il **reset della calibrazione** riporta ogni brano al mood originale dell'analisi e aggiorna statistiche, fingerprint, radar, top mood e archetipo. I mood scelti da te restano invariati.
-
-La calibrazione è legata al dispositivo: non viene ripristinata dal backup Android dopo una reinstallazione.
-
-## 🎼 Playlist automatiche mood-safe
-
-Ogni preset usa mood ammessi, mood bloccati e filtri tecnici su arousal, BPM e valenza.
-
-Esempi:
-
-- 🌙 Sleep/Relax esclude Energico, Festivo e Aggressivo
-- ⚡ Energy privilegia Energico, Festivo e Positivo
-- 🎯 Focus privilegia Concentrazione e Rilassato con arousal contenuto
-- 💪 Workout privilegia alta energia, BPM alto o arousal elevato
-
-Se non ci sono abbastanza brani coerenti, il fallback resta comunque limitato ai mood compatibili. Le playlist rispettano i mood scelti da te.
+Il **reset della calibrazione** riporta ogni brano al mood originale dell'analisi. I mood scelti da te restano invariati.
 
 ## 📻 Mood Radio e ♾️ Smart Mix
-
 - **Mood Radio**: coda infinita in un mood, con BPM coerente e ogni tanto un brano da un mood vicino
 - **Smart Mix**: parte da un brano e si sposta piano tra mood vicini; se salti un brano entro 30 secondi il mix cambia direzione
 - niente brani ascoltati nelle ultime 48 ore e niente stesso artista più volte di fila
-- si avviano dalle icone 📻 e ♾️ in alto nella Libreria, dal menu del brano e da Android Auto
 
 ## 🚗 Android Auto
-
-Music-Mood è disponibile su Android Auto con tre sezioni:
-
 - **Mood**: tutti i mood, con la Radio come primo elemento di ognuno
-- **Playlist**: le playlist automatiche
+- **Playlist**
 - **Altro**: Smart Mix, Mix casuale, Album, Artisti, Generi e Cartelle
 
 ## 🎄 Natale
-
 - mood Natale tutto l'anno, escluso da profilo, archetipo e radar
 - dal 15/11 al 6/1: chip Natale in testa, tema natalizio, neve nella Libreria e icona con il cappello
-- tema e icona configurabili da Impostazioni → Natale (Automatico, Sempre, Mai); la neve si può spegnere a parte
+- tema e icona configurabili da Impostazioni → Natale; la neve si può spegnere a parte
 
 ## 📖 Guida
-
-La guida all'uso è disponibile nell'app (menu → Guida) e online: [Guida a Music-Mood](https://lucatrombetta090-sys.github.io/Music-Mood/guide).
+La guida è disponibile nell'app (⚙️ Impostazioni → Guida, oppure l'icona ❓ nella Libreria) e online: [Guida a Music-Mood](https://lucatrombetta090-sys.github.io/Music-Mood/GUIDE).
 
 ## 🔐 Privacy e dati locali
+L'analisi audio avviene sul dispositivo e non esiste un backend proprietario. I servizi esterni contattati sono:
+- **MusicBrainz**, per i tag dei brani, se l'opzione è attiva
+- **ListenBrainz**, solo se colleghi il tuo account
+- **Apple iTunes** e **Deezer**, per le copertine mancanti e le foto degli artisti
+- **radio-browser.info** e le emittenti scelte, solo quando usi la Radio Internet
 
-Music-Mood è progettata per lavorare principalmente sul dispositivo: l'analisi audio avviene in locale e non esiste un backend proprietario.
-
-Gli unici servizi esterni contattati sono:
-
-- **Last.fm**, solo se lo configuri tu
-- **Apple iTunes** e **Deezer**, per le copertine mancanti (solo titolo e artista)
-
-La Privacy Policy è disponibile qui: [Music-Mood Privacy Policy](https://lucatrombetta090-sys.github.io/Music-Mood/PRIVACY_POLICY).
+Privacy Policy: [Music-Mood Privacy Policy](https://lucatrombetta090-sys.github.io/Music-Mood/PRIVACY_POLICY).
 
 ## 🛠️ Stack tecnico
-
-- Kotlin
-- Android
-- Media3
-- Room
-- WorkManager
-- Material Components
-- AppCompat per per-app language
-- Chaquopy
-- Python
-- NumPy / Mutagen
-- YAMNet / TensorFlow Lite / MediaPipe Tasks Audio
-- GitHub Actions
-- Keystore stabile via GitHub Secrets
+Kotlin · Android · Media3 · Room · WorkManager · Material Components · AppCompat (lingua per app) · Chaquopy · Python · NumPy / Mutagen · YAMNet / TensorFlow Lite / MediaPipe Tasks Audio
 
 ## 🚀 Build
-
-Requisiti consigliati:
-
-- Android Studio recente
-- JDK 17
-- Android SDK configurato
-- Gradle compatibile con il progetto
-
-Build debug:
+Requisiti consigliati: Android Studio recente, JDK 17, Android SDK configurato.
 
 ```
 ./gradlew assembleDebug
 ```
 
-## 📦 Stato attuale (1.5.0)
+## 📦 Stato attuale (1.7.0)
+Novità della 1.7.0:
+- ricerca nella libreria per brani, artisti, album, generi e anni
+- **Il tuo mood** per settimana, mese e anno, al posto del Weekly Report
+- Radio Internet per mood, con Avanti/Indietro tra le stazioni
+- crossfade senza pause e normalizzazione del volume
+- widget per la schermata Home
+- "Aggiorna ascolti" ListenBrainz nelle Impostazioni
+- gestione dei brani esclusi da Impostazioni
+- messaggio corretto con libreria vuota
 
-La build include:
+Dalla 1.6.0:
+- tag MusicBrainz e ascolti ListenBrainz al posto di Last.fm
+- barra in basso Libreria · Playlist · Stats · Profilo
+- playlist create da te, backup e ripristino
+- foto degli artisti nei riepiloghi
 
-- libreria locale con indice rapido
-- player e mini-player con gestione dell'audio focus
-- analisi mood con YAMNet e DSP
-- mood secondario e "Perché questo mood?"
-- mood manuale con priorità su tutto
-- tag Last.fm come secondo parere, con Interrompi/Riprendi
-- rianalisi che conserva le scelte dell'utente
-- BubbleMap
-- statistiche ed export CSV
-- profilo musicale
-- calibrazione e reset calibrazione
-- playlist automatiche mood-safe
-- Weekly Mood Report
-- supporto italiano, inglese e spagnolo
-- immagini condivisibili profilo/report
-- signing stabile tramite GitHub Actions
-- Android Auto
-- mood Natale
-- Mood Radio e Smart Mix
-- tema, neve e icona natalizi
-- esclusione di podcast e audiolibri e scelta delle cartelle della libreria
-- guida in-app
-- esclusione di singoli brani
-- cronologia "Ascoltati di recente"
-- sleep timer
-- equalizzatore (anche automatico per mood) e dissolvenza tra i brani
-- motore 1.5: BPM più precisi su ballate e brani letti a metà tempo, meno brani pop in Romantico, tag Last.fm dell'artista come ripiego
+Restano tutte le funzioni delle versioni precedenti: analisi con YAMNet e DSP, mood manuale, BubbleMap, statistiche, profilo, calibrazione, playlist automatiche, Mood Radio e Smart Mix, Android Auto, Natale, cronologia, sleep timer ed equalizzatore.
 
 ## 🗺️ Roadmap
-
 - migliorare ulteriormente playlist e raccomandazioni
 - riconoscere meglio le ballate malinconiche
-- playlist intelligenti personalizzabili
 - aggiornare gli screenshot dello store
 
 ## 👤 Autore
-
 **Luca Trombetta**
 
 ## 📄 Licenza
-
 MIT

@@ -1,46 +1,55 @@
 # Music-Mood — Google Play Data Safety Draft
 
-Last updated: July 10, 2026
+Last updated: November 26, 2026
 Official Privacy Policy: [Music-Mood Privacy Policy](https://lucatrombetta090-sys.github.io/Music-Mood/PRIVACY_POLICY_EN)
+
 This document is an operational draft for completing the **Data Safety** section in Google Play Console.
 This is not legal advice. Final declarations must be verified against the actually published build, included libraries, active SDKs and enabled features.
 
+> **What's new in this revision:** 10 moods (including Christmas), Spanish language support, new artwork rule (embedded artwork first, online search only when missing), Android Auto, Mood Radio and Smart Mix, manual and smart playlists, "Your mood" recap (week/month/year), **Internet Radio** (new external service, see §7-ter), Privacy Policy links fixed.
+
 ## 1. App overview
 
-Music-Mood is an Android app that analyzes the user's local music library, classifies songs by mood and generates personal statistics, BubbleMap, music profile and Weekly Mood Report.
+Music-Mood is an Android app that analyzes the user's local music library, classifies songs by mood and generates personal statistics, BubbleMap, music profile and listening recaps.
 The app works mainly locally on the device.
+
 Main features:
 - local audio library access
 - manual library refresh from Settings
-- music player and mini-player
-- song mood analysis
-- optional YAMNet / TensorFlow Lite classification
+- music player, mini-player and lock screen/notification controls
+- Android Auto
+- song mood analysis into 10 moods: Energetic, Positive, Aggressive, Melancholic, Romantic, Relaxed, Nostalgic, Focus, Party, Christmas
+- on-device YAMNet / TensorFlow Lite classification
 - local DSP analysis
 - valence, arousal, BPM and key metrics
 - valence/arousal BubbleMap
 - aggregate statistics
-- personal music profile
+- personal music profile (archetype and emotional fingerprint)
+- "Your mood" recap by week, month and year
 - calibration and reset calibration
-- mood-safe automatic playlists
-- Weekly Mood Report
+- Mood Radio and Smart Mix
+- automatic, manual and smart playlists
+- Internet Radio (stations chosen by mood)
 - optional Last.fm integration
-- album artwork retrieval from iTunes/Deezer
+- album artwork retrieval from iTunes/Deezer, only for songs without embedded artwork
 - CSV export
 - manual sharing of profile/report images
-- Italian/English language support
+- seasonal Christmas theme (can be turned off)
+- Italian/English/Spanish language support
 
 ## 2. Privacy Policy URL
 
-To be entered in Google Play Console:
-[Music-Mood Privacy Policy](https://lucatrombetta090-sys.github.io/Music-Mood/PRIVACY_POLICY)
+To be entered in Google Play Console (same address throughout this document):
+[Music-Mood Privacy Policy](https://lucatrombetta090-sys.github.io/Music-Mood/PRIVACY_POLICY_EN)
 
 ## 3. Data collection: general setting
 
 Recommended cautious answer:
-**Does the app collect or share any required user data types?**
-**Yes**, for two distinct feature categories:
-- if the published build includes configurable Last.fm integration, because the app may send username, API key and required request parameters to the Last.fm API when the user manually presses **Refresh Last.fm**
-- if the published build has album artwork retrieval enabled, because the app sends song title and artist to the Apple iTunes Search API and, as a fallback, to the Deezer Search API
+
+**Does the app collect or share any required user data types? Yes**, for three distinct feature categories:
+- Last.fm integration, if included in the published build: the app may send username, API key and required request parameters to the Last.fm API when the user manually presses **Refresh Last.fm**
+- album artwork retrieval: for songs **without artwork embedded in the file**, the app sends song title and artist to the Apple iTunes Search API and, as a fallback, to the Deezer Search API
+- Internet Radio: when the user starts a station, the device connects to the station directory service and to the station's streaming server (see §7-ter)
 
 **No**, for data that remains exclusively local on the device and is not sent to the developer's server or third parties.
 
@@ -49,29 +58,21 @@ Important note: Google Play requires the Data Safety form to accurately reflect 
 ## 4. Local data processed but not sent to a proprietary backend
 
 The following data may be used locally by the app:
-- song title
-- artist
-- album
-- duration
-- genre, if available
-- year, if available
+- song title, artist, album, duration
+- genre and year, if available
 - local folder or path
-- local artwork
+- embedded or local artwork
 - local song identifier
-- estimated mood
-- confidence
-- BPM
-- valence
-- arousal
-- key
-- major/minor mode, if available
+- estimated mood and confidence
+- BPM, valence, arousal, key, major/minor mode
 - manual mood selected by the user
 - local listening events
-- local Weekly Report
-- personal music profile
-- emotional fingerprint
+- weekly, monthly and yearly recaps
+- personal music profile and emotional fingerprint
+- manual playlists and smart playlist rules
+- chosen or recent radio stations, if saved by the app
 - calibration data
-- user preferences
+- user preferences (including Christmas theme settings)
 - selected app language
 
 This data is stored locally on the device and is used for app functionality.
@@ -80,377 +81,221 @@ This data is stored locally on the device and is used for app functionality.
 
 The app includes a **Refresh library** button in Settings.
 This feature performs a new scan of the local audio library through MediaStore to detect songs added after installation.
-This feature is not intended to delete:
-- existing mood analysis
-- manual moods
-- Last.fm cache
-- weekly reports
-- calibration data
 
-Data Safety: this feature does not introduce a new data category compared with local audio library access. It reinforces the need to correctly disclose access to local audio/media files if required by Play Console.
+It is not intended to delete mood analysis, manual moods, Last.fm cache, playlists, recaps or calibration data.
+
+Data Safety: no new data category compared with local audio library access.
 
 ## 6. Mood analysis, YAMNet, DSP, valence and arousal
 
-The app may locally analyze songs to estimate:
-- mood
-- confidence
-- valence
-- arousal
-- BPM
-- key
-- major/minor mode
+The app locally analyzes songs to estimate mood, confidence, valence, arousal, BPM, key and major/minor mode.
 
-The app may use:
+The app uses:
 - local DSP engine
-- optional YAMNet/TensorFlow Lite classifier
+- on-device YAMNet/TensorFlow Lite classifier
 - personalized calibration
 - manual mood selected by the user
 
-Audio files are not uploaded to a proprietary backend in the current configuration.
-Data Safety: do not declare audio upload if the published build analyzes files exclusively on-device and does not send them to external servers.
+Audio files are not uploaded to any server.
+
+Data Safety: do not declare audio upload.
+
+## 6-bis. Android Auto, Mood Radio, Smart Mix, playlists and recaps
+
+- **Android Auto:** the app exposes library, moods, Radio, Smart Mix and playlists to the connected car through Android media APIs. Nothing is sent to the developer or third parties.
+- **Mood Radio and Smart Mix:** playback queues generated on the device from local songs.
+- **Manual and smart playlists:** stored locally.
+- **"Your mood" recap:** calculated from local listening events.
+
+Data Safety: no additional collection or sharing.
 
 ## 7. Optional Last.fm integration
 
 Last.fm integration is optional.
+
 If the user configures Last.fm, the app may locally store:
 - Last.fm username
 - Last.fm API key (encrypted through Android EncryptedSharedPreferences)
-- local Last.fm summary
-- local Last.fm summary cache
+- local Last.fm summary and its cache
 
 When the user presses **Refresh Last.fm**, the app may call the Last.fm API.
-Last.fm data retrieved or processed by the app:
-- track title
-- artist
-- album
-- listening timestamp, if available
-- Last.fm track URL, if available
-- image or artwork, if available
-- now playing status, if available
-- music tags, if used by classification
+
+Last.fm data retrieved or processed by the app: track title, artist, album, listening timestamp, Last.fm track URL, image, now playing status and music tags, if available.
 
 Data potentially sent to Last.fm:
 - Last.fm username
 - Last.fm API key
 - request parameters required by the API
 
-Data Safety: cautiously declare sharing with Last.fm if the integration is included in the published build and available to the user.
+Data Safety: cautiously declare sharing with Last.fm as long as the integration is included in the published build.
 
 ## 7-bis. Album artwork retrieval from Apple iTunes and Deezer
 
-Music-Mood includes an automatic album artwork retrieval feature from public external services when artwork is not available locally in the song metadata.
+Current rule: **artwork embedded in the file always takes priority.** Online search starts only for songs that have no artwork in the file.
 
 Services contacted:
-- **Apple iTunes Search API** (public endpoint https://itunes.apple.com/search), used as the primary source
-- **Deezer Search API** (public endpoint https://api.deezer.com/search/track), used as fallback source
+- **Apple iTunes Search API** ([https://itunes.apple.com/search](https://itunes.apple.com/search)), primary source
+- **Deezer Search API** ([https://api.deezer.com/search/track](https://api.deezer.com/search/track)), fallback source
 
-Data sent to these services:
+Data sent:
 - song title
 - artist name
 
-Data **not** sent:
-- personal API keys, not required by these public endpoints
-- device identifiers
-- advertising identifiers
-- mood, valence, arousal, BPM, key
-- listening data
-- Last.fm credentials
-- user language
-- user preferences
+Data **not** sent: personal API keys, device or advertising identifiers, mood, valence, arousal, BPM, key, listening data, Last.fm credentials, user language and preferences.
 
-Data received from iTunes/Deezer:
-- album artwork image URL
-- (optionally) other song metadata, ignored by the app
+Data received: album artwork image URL (any other returned metadata is ignored).
 
 Local persistence:
-- the resolved artwork URL is stored in a local Room cache to avoid repeated requests for the same song
-- the cache can be cleared by the user by clearing app data
+- the artwork URL is stored in a local cache to avoid repeated requests
+- the cache also records songs that already have embedded artwork, so they are not searched online
+- the cache can be cleared by clearing app data
 
-Transport:
-- requests made over HTTPS
+Transport: HTTPS.
 
-Call initiation:
-- automatic, when the user scrolls through library/player and artwork not present in local metadata is needed
-- can be implicitly disabled by working in offline mode
+Call initiation: automatic, when artwork is needed for a song without embedded artwork; does not happen offline.
 
-Data Safety: cautiously declare sharing with Apple iTunes and Deezer because the app transmits song title and artist to these external services.
+Data Safety: cautiously declare sharing with Apple iTunes and Deezer.
+
+## 7-ter. Internet Radio
+
+The app lets users listen to online radio stations chosen by mood.
+
+When the user opens the section or starts a station:
+- the app downloads the station list from the directory service used by the app **[to verify: service name and endpoint]**
+- the player connects directly to the streaming server of the chosen station
+
+Data sent:
+- search parameters (for example the station's mood or genre)
+- the device's IP address and standard HTTP request data, visible to the directory service and the station server as with any internet connection
+
+Data **not** sent: user's songs or audio files, library moods, local listening data, Last.fm credentials, advertising identifiers.
+
+Call initiation: only on user action.
+
+Data Safety: merely connecting to a streaming server, without sending user data, generally does not count as collection. However, if the directory service receives parameters tied to the user's choices, cautiously declare **App activity → Other actions** as shared, for App functionality. Also verify that the service does not require an app or device identifier.
 
 ## 8. Data types — Play Console draft
 
 ### Personal info
-
 Possible cautious declaration:
 - **User IDs**
-Reason:
-- Last.fm username, if configured by the user
-
-Purpose:
-- App functionality
-- Personalization, if used to show personalized reports or summaries
-
-Optional?
-- Yes, because Last.fm is optional
-
-Shared?
-- Yes, cautiously, with Last.fm when the user manually uses Refresh Last.fm
-
-Encrypted in transit?
-- Yes, if calls are made over HTTPS
-
-Notes:
-- The app does not sell this data.
-- The app does not use a proprietary backend for this data.
+  - Reason: Last.fm username, if configured by the user
+  - Purpose: App functionality; Personalization
+  - Optional: Yes
+  - Shared: Yes, with Last.fm when the user uses Refresh Last.fm
+  - Encrypted in transit: Yes (HTTPS)
+- The app does not sell this data and does not use a proprietary backend.
 
 ### App activity
-
 Possible cautious declaration:
-- Other actions or equivalent category, if Play Console requires listening events, reports, interactions or music activity to be declared.
-
-Purpose:
-- App functionality
-- Personalization
-
-Optional?
-- Last.fm: yes
-- Local events required for Weekly Report: depends on how the feature is presented in the published build
-
-Shared?
-- Local events: no, if they remain on the device
-- Last.fm: yes, cautiously, only for Last.fm calls initiated by the user
+- **Other actions**, if Play Console requires listening events, recaps or Internet Radio choices to be declared.
+  - Purpose: App functionality; Personalization
+  - Optional: Last.fm and Internet Radio yes
+  - Shared: local events no; Last.fm yes, cautiously; Internet Radio only if the conditions in §7-ter apply
 
 ### Audio
-
-Possible setting:
-- Do not declare as collected/uploaded if audio files and library remain exclusively on-device and are not sent to external servers.
-
-Note:
-- The app requires access to the audio library to work.
-- The app locally analyzes music features.
-- The app does not upload audio files to a proprietary backend in the current configuration.
-- The app transmits only textual metadata (title and artist) to Apple iTunes and Deezer, not audio content.
+- Do not declare as collected/uploaded: audio files stay on the device.
+- The app sends only textual metadata (title and artist) to iTunes and Deezer, not audio content.
+- Internet Radio receives streamed audio but does not send the user's audio.
 
 ### Music files and info
-
 Possible cautious declaration:
-- **Yes**, if Play Console specifically distinguishes music metadata (song title, artist, album) as a separate category
-
-Reason:
-- song title and artist are sent to Apple iTunes Search API and Deezer Search API to retrieve album artwork
-
-Purpose:
-- App functionality (album artwork display)
-
-Optional?
-- Not declared optional; the feature is active by default, can be disabled only by working in offline mode
-
-Shared?
-- Yes, with Apple iTunes Search API and Deezer Search API
-
-Encrypted in transit?
-- Yes, over HTTPS
-
-Notes:
-- The app does not send audio, mood, valence, arousal or other personal data to these services.
-- The app sends only song title and artist.
+- **Yes**, if Play Console distinguishes music metadata as a separate category
+  - Reason: title and artist sent to iTunes and Deezer for missing artwork
+  - Purpose: App functionality
+  - Optional: No (on by default, only for songs without embedded artwork)
+  - Shared: Yes, with Apple iTunes Search API and Deezer Search API
+  - Encrypted in transit: Yes (HTTPS)
 
 ### Photos and videos
-
-Possible setting:
-- Do not declare if the app does not access the user's photo/video gallery.
-- Album artwork is part of music metadata or song-associated images, not general photo gallery collection.
+- Do not declare: the app does not access the photo/video gallery. Artwork is music metadata.
 
 ### Device or other IDs
+- Do not declare, if the build includes no analytics/ads/crash reporting SDKs.
+- To verify: Firebase Analytics, Crashlytics, AdMob, other SDKs reading Android ID or advertising ID, and the Internet Radio service.
 
-Possible setting:
-- Do not declare if the build does not include analytics/ads/crash reporting SDKs that read device identifiers.
-
-Verify before publication:
-- Firebase Analytics
-- Crashlytics
-- AdMob
-- other analytics or advertising SDKs
-- SDKs that read Android ID or advertising ID
-
-### Location
-
-Recommended setting:
-- No, if the app does not access location.
-
-### Contacts
-
-Recommended setting:
-- No, if the app does not access contacts.
-
-### Financial info
-
-Recommended setting:
-- No, if the app does not handle payments or financial data.
-
-### Health and fitness
-
-Recommended setting:
-- No, if the app does not process health/fitness data.
-
-### Messages
-
-Recommended setting:
-- No, if the app does not access SMS, email or messages.
+### Location, Contacts, Financial info, Health and fitness, Messages
+- No: the app does not access this data.
 
 ### Files and docs
-
-Possible consideration:
-- The app accesses audio files through media/audio permissions.
-- If Play Console distinguishes audio/media from generic documents, use the more specific audio/media entry.
-- Do not declare generic documents if the app does not read user documents.
+- The app accesses audio files through media/audio permissions: use the specific audio/media entry.
+- Do not declare generic documents.
 
 ## 9. Security practices
 
 ### Is all user data collected by your app encrypted in transit?
-
-Recommended answer:
-- Yes, for Last.fm, iTunes and Deezer calls, all made over HTTPS.
+- Yes: calls to Last.fm, iTunes, Deezer and the radio directory service use HTTPS.
+- **To verify:** some radio stations still stream over HTTP. The audio stream contains no user data, but if the app allows HTTP (cleartext) streams, this answer must be assessed carefully.
 
 ### Do you provide a way for users to request that their data is deleted?
-
-Cautious answer:
-- Yes, if the Privacy Policy states that users can clear app data from Android settings or remove local configurations.
-
-Available or relevant functions:
-- remove Last.fm configuration
-- clear Last.fm cache
-- clear local mood analysis, if available in the build
-- reset calibration
-- clear album artwork URL cache (via app data clear)
-- clear app data from Android settings
-- uninstall app
-
-Future suggestion:
-- If Play Console requires a more explicit mechanism, consider a single "Delete local app data" button or a dedicated local data deletion section.
+- Yes. Available functions:
+  - remove Last.fm configuration and cache
+  - reset calibration
+  - delete manual and smart playlists
+  - clear app data from Android settings (includes artwork cache, recaps and listening events)
+  - uninstall the app
 
 ### Are user credentials encrypted at rest?
-
-Recommended answer:
-- Yes. The Last.fm API key is stored in `EncryptedSharedPreferences` through Android Keystore (AES256-GCM).
+- Yes. The Last.fm API key is stored in EncryptedSharedPreferences through Android Keystore (AES256-GCM).
 
 ## 10. Data sharing
 
-Possible declaration:
 Music-Mood does not sell user data.
 
 The app transfers data to external services in the following cases:
-
-1. **Last.fm** — only when the user configures Last.fm and manually presses **Refresh Last.fm**.
-   Data potentially transferred:
-   - Last.fm username
-   - Last.fm API key
-   - request parameters required by the API
-   
-   Data received:
-   - recent listens
-   - song metadata
-   - images/artwork, if available
-   - music tags, if requested by the classification feature
-
-2. **Apple iTunes Search API** — automatically, when artwork retrieval is needed for a song not present in local metadata.
-   Data transferred:
-   - song title
-   - artist name
-   
-   Data received:
-   - album artwork URL
-
-3. **Deezer Search API** — automatically, as fallback when iTunes returns no results.
-   Data transferred:
-   - song title
-   - artist name
-   
-   Data received:
-   - album artwork URL
+- **Last.fm** — only when the user configures Last.fm and presses **Refresh Last.fm**.
+  - Sent: username, API key, request parameters
+  - Received: recent listens, metadata, images, music tags
+- **Apple iTunes Search API** — automatically, only for songs without embedded artwork.
+  - Sent: title, artist
+  - Received: artwork URL
+- **Deezer Search API** — as fallback when iTunes returns no results.
+  - Sent: title, artist
+  - Received: artwork URL
+- **Internet Radio** — only on user action.
+  - Sent: station search parameters
+  - Received: station list and audio stream
 
 ## 11. Retention and deletion
 
 Data stored locally:
-- mood analysis
-- listening events
-- weekly reports
-- preferences
-- selected language
-- Last.fm configuration
-- Last.fm summary cache
-- album artwork URL cache from iTunes/Deezer
+- mood analysis and manual moods
+- listening events and recaps
+- manual and smart playlists
+- preferences and selected language
+- Last.fm configuration and cache
+- artwork cache
 - calibration data
 - aggregated music profile data
 
-Retention:
-- until app data is cleared
-- until uninstall
-- until manual removal, if the feature is available
+Retention: until app data is cleared, the app is uninstalled or data is removed manually.
 
 ## 12. Pre-publication checklist
 
-- Online Privacy Policy accessible
-- Privacy Policy linked inside the app
-- Private technical repository, if needed
-- Public documentation-only repository, if chosen
-- Data Safety aligned with the published build
-- No Ads SDK if declaring no ads
-- No Analytics SDK if declaring no analytics
-- No SDK reading device identifiers if declaring no Device IDs
-- Last.fm optional and manual
-- Last.fm API key stored locally in encrypted form
-- Local Last.fm cache
-- iTunes/Deezer declared as external recipients for artwork retrieval
-- Local artwork URL cache
-- Audio files not uploaded to server
-- Mood analysis performed locally
-- YAMNet/TFLite performed locally
-- Local report independent from Last.fm fallback
-- Android permissions aligned with audio features
-- Privacy contact email included in the policy
-- Italian and English Privacy Policies aligned
-- README/CHANGELOG updated
+- [ ] Online Privacy Policy accessible in IT, EN and ES
+- [ ] Privacy Policy linked inside the app
+- [ ] Data Safety aligned with the published build
+- [ ] No Ads, Analytics or device-identifier SDKs
+- [ ] Last.fm optional and manual, API key encrypted
+- [ ] iTunes/Deezer declared as recipients, only for missing artwork
+- [ ] Internet Radio: directory service name, endpoint and HTTPS verified
+- [ ] Audio files not uploaded to any server
+- [ ] Mood analysis and YAMNet/TFLite performed on-device
+- [ ] Android permissions aligned with audio features
+- [ ] Privacy contact email included in the policy
+- [ ] Italian, English and Spanish Privacy Policies aligned
+- [ ] README/CHANGELOG updated
 
 ## 13. Recommended short answers
 
-### Privacy Policy
-
-[Music-Mood Privacy Policy](https://lucatrombetta090-sys.github.io/Music-Mood/privacy_policy)
-
-### Ads
-
-No, if no advertising SDK is included.
-
-### Data collected
-
-Yes, cautiously for:
-- Last.fm username/API key and optional Last.fm data, if the integration is included in the published build
-- song title and artist, sent to Apple iTunes and Deezer for album artwork retrieval
-
-### Data shared
-
-Yes, cautiously with:
-- Last.fm, only when the user uses the optional integration
-- Apple iTunes Search API, automatically for artwork retrieval
-- Deezer Search API, automatically as fallback for artwork retrieval
-
-### Data encrypted in transit
-
-Yes, for all external calls (Last.fm, iTunes, Deezer) over HTTPS.
-
-### User deletion
-
-Yes, through app data deletion, removal of local configuration and available in-app functions.
-
-### Purpose
-
-- App functionality
-- Personalization
-
-### Optional data
-
-Yes for Last.fm.
-
-### Required data
-
-Access to the local audio library is required for the app's core features.
-Album artwork retrieval from external services is active by default, can be implicitly disabled by working in offline mode.
+| Question | Answer |
+|---|---|
+| Privacy Policy | [Music-Mood Privacy Policy](https://lucatrombetta090-sys.github.io/Music-Mood/PRIVACY_POLICY_EN) |
+| Ads | No |
+| Data collected | Yes, cautiously: Last.fm username/API key (optional); title and artist for missing artwork; any Internet Radio parameters |
+| Data shared | Yes, cautiously: Last.fm, Apple iTunes, Deezer, Internet Radio directory service |
+| Encrypted in transit | Yes, HTTPS for all data calls |
+| User deletion | Yes, through in-app functions and clearing app data |
+| Purpose | App functionality; Personalization |
+| Optional data | Last.fm and Internet Radio |
+| Required data | Access to the local audio library |
